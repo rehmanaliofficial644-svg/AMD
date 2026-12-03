@@ -1,0 +1,9 @@
+# Railway Nixpacks configuration — ensures Node.js 22, Python 3, ffmpeg, and yt-dlp are always installed
+[phases.setup]
+nixPkgs = ["nodejs_22", "python3", "ffmpeg", "yt-dlp"]
+
+[phases.install]
+cmds = ["npm install --omit=optional || npm install"]
+
+[start]
+cmd = "node bot.js"

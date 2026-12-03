@@ -1,0 +1,22 @@
+ABDUL MD — RAILWAY DEPLOYMENT GUIDE (10-SERVER PORTAL + DEDICATED NOTIFIER)
+
+1. Push the Abdul_MD repo to GitHub (never commit .env — use .env.example as reference).
+2. Railway Service -> Variables -> Raw Editor:
+   - PORT=3000
+   - TZ=Asia/Karachi
+   - DATA_DIR=/app/data
+   - OWNER_NUMBER=<your owner number, digits only>
+   - PAIR_NOTIFIER_NUMBER=<your dedicated notifier number, digits only>
+   - OWNER_MENU_PASSWORD=<strong password>
+   - PAIRING_CODE=ABDULMD1
+   - MAX_SIZE_MB=900
+   - MAX_DURATION_MIN=30
+3. Railway Service -> Volumes -> Add Volume:
+   - Mount Path: /app/data
+   - Persists Main Bot session, Dedicated Notifier session, all 10 Server user sessions, and database/.
+4. Railway Service -> Settings -> Networking -> Generate Domain (Port 3000).
+5. First-Time Setup:
+   - Open your Railway website -> click "Menu" -> enter OWNER_MENU_PASSWORD.
+   - Pair the Dedicated Notifier Number (PAIR_NOTIFIER_NUMBER) once (Code or QR).
+   - Pair the Main Bot (OWNER_NUMBER) once (Code or QR).
+   - Both sessions now persist across Railway redeploys automatically!
